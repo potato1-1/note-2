@@ -1,0 +1,48 @@
+{
+  "name": "potato-note",
+  "productName": "Potato Note",
+  "version": "1.0.0",
+  "description": "Timetable, deadlines and notes for students",
+  "author": "Potato Note",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "jsqr": "^1.4.0"
+  },
+  "devDependencies": {
+    "@electron/asar": "3.4.1",
+    "javascript-obfuscator": "5.11.0",
+    "electron": "45.3.2",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.potatonote.desktop",
+    "productName": "Potato Note",
+    "directories": { "output": "release", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "store.js", "renderer/**/*", "build/icon.png"],
+    "asar": true,
+    "afterPack": "./protect.js",
+    "extraResources": [{ "from": "build/icon.ico", "to": "icon.ico" }],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.ico",
+      "artifactName": "Potato-Note-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Potato Note",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    }
+  }
+}
